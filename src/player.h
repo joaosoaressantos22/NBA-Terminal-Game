@@ -3,7 +3,15 @@
 
 typedef struct Player Player; 
 // AGE, NUMBER, TEAM THAT HE PLAYS FOR, JERSEY NUMBER, AVERAGES, 
-Player * create_player();
+
+typedef enum position position;
+typedef enum status status;
+typedef enum personality personality; 
+
+Player * create_player(int age, char* name, int height, int weight, int fav_jersey_number, char* franchise_supports, 
+                        position pos, personality persona, char * city_born, char * state_born, char * country_born, int speed_tendency, int rebound_tendency, 
+                        int dunking_tendency, int ft_tendency, int layup_tendency, int mid_tendency, int three_tendency, int pass_tendency, int steal_tendency,int flag_cheat,
+                    char* uni_name, char* franchise_name, char * h_school_name, int actual_jersey_number, float salary, int draft_pick, int draft_year);
 
 void destroy_player(Player *);
 
