@@ -6,20 +6,17 @@
 #include "h_school.h"
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 #define SEASONS_TO_BE_PLAYED 20 
-
-enum position{
-    PG, SG, SF, PF, C
-};
-
-enum status{
-    MUITO_SATISFEITO, SATISFEITO, NORMAL, INSATISFEITO, MUITO_INSATISFEITO
-};
-
-enum personality{
-    ARROGANT, AMBITIOUS, SHY, STAR, SELFISH, ACCOMMODATED
-};
+#define ELEGIBLE 0
+#define UNLEGIBLE -1 
+#define UNDRAFTED -2
+#define DRAFTED 1
+#define H_SCHOOL_LEVEL 0
+#define UNI_LEVEL 1
+#define NBA_LEVEL 2
+#define INITIAL_SALARY 0
 
 struct Player
 {
@@ -84,9 +81,14 @@ Player * create_player(int age, char* name, int height, int weight, int fav_jers
     p->weight = weight; 
     p->fav_jersey_number = fav_jersey_number; 
     p->pos = pos;
-    
+    p->draft_pick = UNLEGIBLE; // COMEÇAMOS COM O JOGADOR MUITO NOVO!
+    p->salary = INITIAL_SALARY; 
+    p->status = NORMAL; // COMEÇAMOS COM O JOGADOR SENDO NORMAL! 
     int franchise_len = strlen(franchise_supports) + 1;
     int name_len = strlen(name) + 1; 
+    p->uni_name = NULL;
+    p->franchise_name = NULL;
+    p->h_school_name = NULL;
     
     p->name = (char*)malloc(sizeof(char) * name_len);
     p->franchise_supports = (char*)malloc(sizeof(char) * franchise_len);
@@ -137,20 +139,120 @@ Player * create_player(int age, char* name, int height, int weight, int fav_jers
     switch (p->pos)
     {
     case PG:
+        p->speed = speed_tendency * 0.7;
+        p->passing = pass_tendency * 0.7;
+        p->dunking = dunking_tendency * 0.2;
+        p->rebound = rebound_tendency * 0.3;
+        p->layup = layup_tendency * 0.5;
+        p->free_throw = ft_tendency * 0.6;
+        p->three_point = three_tendency * 0.5;
+        p->steal = steal_tendency * 0.4;  
+        p->midrange = mid_tendency * 0.3;
         break;
     case SG:
+        p->speed = speed_tendency * 0.6;
+        p->passing = pass_tendency * 0.3;
+        p->dunking = dunking_tendency * 0.4;
+        p->rebound = rebound_tendency * 0.4;
+        p->layup = layup_tendency * 0.4;
+        p->free_throw = ft_tendency * 0.5;
+        p->three_point = three_tendency * 0.7;
+        p->steal = steal_tendency * 0.2;  
+        p->midrange = mid_tendency * 0.5;
         break;
     case SF:
+        p->speed = speed_tendency * 0.4;
+        p->passing = pass_tendency * 0.3;
+        p->dunking = dunking_tendency * 0.5;
+        p->rebound = rebound_tendency * 0.5;
+        p->layup = layup_tendency * 0.6;
+        p->free_throw = ft_tendency * 0.4;
+        p->three_point = three_tendency * 0.4;
+        p->steal = steal_tendency * 0.3;  
+        p->midrange = mid_tendency * 0.6;
         break;
     case PF:
+        p->speed = speed_tendency * 0.6;
+        p->passing = pass_tendency * 0.2;
+        p->dunking = dunking_tendency * 0.6;
+        p->rebound = rebound_tendency * 0.6;
+        p->layup = layup_tendency * 0.7;
+        p->free_throw = ft_tendency * 0.2;
+        p->three_point = three_tendency * 0.3;
+        p->steal = steal_tendency * 0.1;  
+        p->midrange = mid_tendency * 0.4;
         break;
     case C:
-        /* code */
+        p->speed = speed_tendency * 0.1;
+        p->passing = pass_tendency * 0.2;
+        p->dunking = dunking_tendency * 0.7;
+        p->rebound = rebound_tendency * 0.7;
+        p->layup = layup_tendency * 0.6;
+        p->free_throw = ft_tendency * 0.2;
+        p->three_point = three_tendency * 0.2;
+        p->steal = steal_tendency * 0.1;  
+        p->midrange = mid_tendency * 0.3;
         break;
     default:
+        printf("Error while creating the player you want!\n");
+        destroy_player(p);
         break;
     }
     return p;
 }
 
-void destroy_player(Player *);
+void destroy_player(Player* p){
+    free(p->name);
+    free(p->franchise_supports);
+    free(p->points_season);
+    free(p->assists_season);
+    free(p->defensive_rebounds_season);
+    free(p->offensive_rebounds_season);
+    free(p->blocks_season);
+    free(p->steals_season);
+    free(p->minutes_season);
+    free(p->free_throws_season);
+    if (p->uni_name != NULL) free(p->uni_name);
+    if (p->franchise_name != NULL) free(p->franchise_name);
+    if (p->h_school_name != NULL) free(p->h_school_name);
+    destroy_location(p->born_place);
+    free(p);
+    p = NULL;
+}
+
+void print_player(Player* p){
+    printf("%s, %d, plays at the: %d \nSupports the %s, his fav jersey number is: %d\n", p->name, p->age, (int)p->pos + 1, p->franchise_supports, p->fav_jersey_number);
+    print_location(p->born_place, 1);
+    print_atributtes(p);
+}
+
+void vinculate_player(Player *p, char * institution, int level){
+    if (level == H_SCHOOL_LEVEL){ //Usando 200 para evitar o uso de realloc!
+        if (p->h_school_name == NULL) p->h_school_name = (char*)malloc(sizeof(char) * (strlen(institution) + 20)); 
+        strcpy(p->h_school_name, institution);
+        return;
+    }
+    else if (level == UNI_LEVEL){
+        if (p->uni_name == NULL) p->uni_name = (char*)malloc(sizeof(char) * (strlen(institution) + 20)); 
+        strcpy(p->uni_name, institution);
+        return;
+    }
+
+    if (p->franchise_name == NULL) p->franchise_name = (char*)malloc(sizeof(char) * (strlen(institution) + 20)); 
+    strcpy(p->franchise_name, institution);
+
+}
+
+void print_atributtes(Player * p){
+    printf("---------------------------ATTRIBUTES----------------------\n");
+    printf("Speed: %d\n", p->speed);
+    printf("Passing: %d\n", p->passing);
+    printf("Dunking: %d\n", p->dunking);
+    printf("Rebound: %d\n", p->rebound);
+    printf("Layup: %d\n", p->layup);
+    printf("Freethrows: %d\n", p->free_throw);
+    printf("Three-pointer: %d\n", p->three_point);
+    printf("Steal: %d\n", p->steal);
+    printf("Mid-range Shot: %d\n", p->midrange);
+    printf("------------------------------------------------------------\n");
+}

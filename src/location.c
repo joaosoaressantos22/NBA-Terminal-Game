@@ -27,6 +27,19 @@ Location * create_location(char * city, char* state, char * country){
     return l; 
 }
 
+
+char* get_city(Location *l){
+    return l->city;
+}
+
+char* get_state(Location *l){
+    return l->state;
+}
+
+char* get_country(Location *l){
+    return l->country;
+}
+
 void print_location(Location * l, int player_flag){
     if (player_flag){
         printf("From %s, %s state, %s!\n", l->city, l->state, l->country);

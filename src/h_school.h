@@ -9,6 +9,8 @@ High_school * create_school(char * name, char * city, char * state, char * count
 //Vincula o jogador a escola
 void hire_players(High_school *, Player *);
 
+void print_school(High_school * h);
+
 void destroy_school(High_school *);
 
 #endif 
