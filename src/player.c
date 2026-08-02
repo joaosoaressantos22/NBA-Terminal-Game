@@ -24,6 +24,7 @@ struct Player
     char* name; 
     int height;
     int weight; 
+    int plays_level; 
 
     position pos;
     Location * born_place; 
@@ -75,7 +76,7 @@ Player * create_player(int age, char* name, int height, int weight, int fav_jers
 
     Player * p = (Player *)malloc(sizeof(Player));
     p->born_place = create_location(city_born, state_born, country_born);
-    
+    p->plays_level = H_SCHOOL_LEVEL; // Começamos com ele jogando H_SCHOOL!
     p->age = age;
     p->height = height;
     p->weight = weight; 
@@ -223,6 +224,22 @@ void destroy_player(Player* p){
 void print_player(Player* p){
     printf("%s, %d, plays at the: %d \nSupports the %s, his fav jersey number is: %d\n", p->name, p->age, (int)p->pos + 1, p->franchise_supports, p->fav_jersey_number);
     print_location(p->born_place, 1);
+    const char* play;
+    if (p->h_school_name != NULL){
+        play = (p->plays_level == H_SCHOOL_LEVEL) ? "Plays" : "Played";
+        printf("%s for the %s\n", play, p->h_school_name);
+    } 
+
+    if (p->uni_name != NULL){
+        play = (p->plays_level == UNI_LEVEL) ? "Plays" : "Played";
+        printf("%s for the %s\n", play, p->uni_name);
+    }
+
+    if (p->franchise_name != NULL){
+        play = (p->plays_level == NBA_LEVEL) ? "Plays" : "Played";
+        printf("%s for the %s\n", play, p->franchise_name);
+    }
+
     print_atributtes(p);
 }
 

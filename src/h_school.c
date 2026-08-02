@@ -30,7 +30,7 @@ void hire_players(High_school *h, Player *p){
 }
 
 void print_school(High_school * h){
-    printf("Name: %s", h->name);
+    printf("Name: %s\n", h->name);
     printf("Players in the roster: %d\n", h->students);
     for (int i = 0; i < h->students; i++){
         print_player(h->players[i]);
