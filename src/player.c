@@ -72,8 +72,7 @@ Player * create_player(int age, char* name, int height, int weight, int fav_jers
                         int dunking_tendency, int ft_tendency, int layup_tendency, int mid_tendency, int three_tendency, int pass_tendency, int steal_tendency,int flag_cheat,
                     char* uni_name, char* franchise_name, char * h_school_name, int actual_jersey_number, float salary, int draft_pick, int draft_year){
 
-
-
+    
     Player * p = (Player *)malloc(sizeof(Player));
     p->born_place = create_location(city_born, state_born, country_born);
     p->plays_level = H_SCHOOL_LEVEL; // Começamos com ele jogando H_SCHOOL!
@@ -222,7 +221,7 @@ void destroy_player(Player* p){
 }
 
 void print_player(Player* p){
-    printf("%s, %d, plays at the: %d \nSupports the %s, his fav jersey number is: %d\n", p->name, p->age, (int)p->pos + 1, p->franchise_supports, p->fav_jersey_number);
+    printf("%s, %d yo, plays at the: %d \nSupports the %s, his fav jersey number is: %d\n", p->name, p->age, (int)p->pos + 1, p->franchise_supports, p->fav_jersey_number);
     print_location(p->born_place, 1);
     const char* play;
     if (p->h_school_name != NULL){

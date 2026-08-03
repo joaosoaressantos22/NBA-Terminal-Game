@@ -5,7 +5,7 @@
 #include "h_school.h"
 #include "uni.h"
 
-Player * create_random_player();
+Player * create_random_player(int player_level);
 
 High_school * create_random_school();
 
